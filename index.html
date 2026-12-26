@@ -74,7 +74,7 @@ function draw(){
   el('phone').style.cssText = `--main:${main};--bg:${bg};--ink:${ink}`;
   el('title').textContent = name;
   el('slogan').textContent = slogan;
-  el('list').innerHTML = items.map(i => `<p><span>${i}</span><span>Book</span></p>`).join('');
+  el('list').innerHTML = items.map(i => `<p><span>${i}</span><span>${current === 'cafe' ? 'Order' : 'Book'}</span></p>`).join('');
   const text = `Hi! I want a ${current} website for ${name}.`;
   el('order').href = `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
 }
