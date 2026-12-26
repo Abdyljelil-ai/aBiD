@@ -1,65 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abdyljelil | Websites and Telegram Bots</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --ink: #14213d; --paper: #f7f9fc; --blue: #2547d0; --line: #d5dceb; --sun: #ffc43d; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: Sora, Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-    header { background: var(--blue); color: #fff; padding: 88px 0; }
-    h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.15; margin: 0 0 20px; max-width: 15ch; }
-    header p { max-width: 48ch; margin: 0 0 32px; }
-    .btn { display: inline-block; background: var(--sun); color: var(--ink); padding: 14px 26px; border-radius: 6px; font-weight: 600; text-decoration: none; }
-    .btn:hover { filter: brightness(1.08); }
-    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    section { padding: 56px 0; border-bottom: 1px solid var(--line); }
-    h2 { font-size: 28px; margin: 0 0 24px; }
-    .row { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); }
-    .row h3, .row p { margin: 0; }
-    a.text { color: var(--blue); font-weight: 600; }
-    footer { padding: 56px 0; }
-    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } header { padding: 56px 0; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdyljelil | Websites for small businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,Arial,sans-serif;background:#4b2bee;color:#fff;line-height:1.6}
+.wrap{max-width:1050px;margin:auto;padding:48px 24px}
+h1,h2{font-family:Unbounded,Arial,sans-serif;line-height:1.15}
+h1{font-size:clamp(32px,5vw,56px);margin:0 0 20px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+input{width:100%;padding:16px;font:inherit;border:0;border-radius:14px}
+button{font:inherit;font-weight:700;border:2px solid #fff;background:none;color:#fff;padding:10px 18px;border-radius:99px;margin:12px 6px 24px 0;cursor:pointer}
+button.on{background:#fff;color:#4b2bee}
+.btn{display:inline-block;background:#d6ff3f;color:#17103d;padding:16px 28px;border-radius:99px;font-weight:700;text-decoration:none}
+.phone{max-width:290px;width:100%;margin:auto;border:10px solid #17103d;border-radius:42px;overflow:hidden;background:var(--bg);color:var(--ink);transform:rotate(3deg);box-shadow:16px 20px 0 #17103d55;transition:.3s}
+.top{background:var(--main);color:#fff;padding:48px 20px;text-align:center}
+.top h2{margin:0;font-size:24px;overflow-wrap:anywhere}
+.phone p{display:flex;justify-content:space-between;margin:18px 22px;border-bottom:1px dashed}
+.white{background:#fff;color:#17103d}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cards a{display:block;padding:40px 24px;border-radius:24px;color:#fff;text-decoration:none;font-size:22px;font-weight:700}
+@media(max-width:720px){.hero,.cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>Websites and bots for small businesses</h1>
-      <p>I'm Abdyljelil. I help your customers find you online and get answers faster.</p>
-      <a class="btn" href="https://t.me/Abdyljelil_n">Message me on Telegram</a>
+<header class="wrap hero">
+  <div>
+    <h1>See your website before you buy it</h1>
+    <label for="name">Type your business name</label>
+    <input id="name" maxlength="24" placeholder="My Business">
+    <div>
+      <button class="on" data-s="cafe">Cafe</button>
+      <button data-s="barber">Barber</button>
+      <button data-s="beauty">Beauty</button>
     </div>
-  </header>
-
-  <main class="wrap">
-    <section>
-      <h2>What I can build</h2>
-      <div class="row">
-        <h3>One-page website</h3>
-        <p>Your services, prices, opening hours and contacts on one clear page that works on phones.</p>
-      </div>
-      <div class="row">
-        <h3>Telegram AI bot</h3>
-        <p>A chatbot that replies to common customer questions in Telegram.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Example work</h2>
-      <p>Sunny Cafe is a demo website with a menu and opening hours.</p>
-      <a class="text" href="cafe.html">View the cafe demo</a>
-      <p><a class="text" href="barber.html">View the barbershop demo</a></p>
-    </section>
-
-    <footer>
-      <h2>Have a project in mind?</h2>
-      <p>Tell me about your business and what you need.</p>
-      <a class="btn" href="https://t.me/Abdyljelil_n">Message me on Telegram</a>
-    </footer>
-  </main>
+    <a class="btn" id="order" href="#">I want this website</a>
+  </div>
+  <div class="phone" id="phone">
+    <div class="top"><h2 id="title">My Business</h2><small id="slogan"></small></div>
+    <div id="list"></div>
+  </div>
+</header>
+<div class="white">
+  <section class="wrap">
+    <h2>Demo websites</h2>
+    <div class="cards">
+      <a href="cafe.html" style="background:#6f4e37">☕ Sunny Cafe</a>
+      <a href="barber.html" style="background:#1f5c4a">✂️ North Street Barbers</a>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2>Simple prices</h2>
+    <p><b>Starter, from $30:</b> one page with your services and contacts.</p>
+    <p><b>Business, from $60:</b> up to three pages and a map.</p>
+    <p>I'm Abdyljelil. Send me your details and we agree on the price before I start.</p>
+  </section>
+</div>
+<script>
+const TG = 'YOUR_USERNAME';
+const styles = {
+  cafe: ['#6f4e37','#fff8f0','#3b2a1a','Fresh coffee every day',['Espresso','Cappuccino','Cheesecake']],
+  barber: ['#1f5c4a','#f4f1ea','#17201d','Sharp cuts, no rush',['Haircut','Beard trim','Hot towel shave']],
+  beauty: ['#c0266d','#fff0f6','#3d0a22','Time for yourself',['Manicure','Brows','Facial']]
+};
+let current = 'cafe';
+const el = id => document.getElementById(id);
+function draw(){
+  const [main,bg,ink,slogan,items] = styles[current];
+  const name = el('name').value.trim() || 'My Business';
+  el('phone').style.cssText = `--main:${main};--bg:${bg};--ink:${ink}`;
+  el('title').textContent = name;
+  el('slogan').textContent = slogan;
+  el('list').innerHTML = items.map(i => `<p><span>${i}</span><span>Book</span></p>`).join('');
+  const text = `Hi! I want a ${current} website for ${name}.`;
+  el('order').href = `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
+}
+el('name').oninput = draw;
+document.querySelectorAll('button').forEach(b => b.onclick = () => {
+  current = b.dataset.s;
+  document.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  draw();
+});
+draw();
+</script>
 </body>
 </html>
