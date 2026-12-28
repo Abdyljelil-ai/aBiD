@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap');
 * { box-sizing:border-box; }
 body { margin:0; font-family:Nunito,Arial,sans-serif; background:#fff6fa; color:#35164a; line-height:1.6; }
 nav { position:sticky; top:0; z-index:2; background:#fff; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:14px 6%; font-weight:900; }
