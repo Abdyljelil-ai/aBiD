@@ -5,24 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doňdurma Dünýäsi</title>
 <link rel="stylesheet" href="ice.css">
+<style>
+.hero{position:relative;overflow:hidden}
+.drop{position:absolute;top:-60px;font-size:36px;animation:fall 7s linear infinite}
+@keyframes fall{to{transform:translateY(600px) rotate(360deg)}}
+.cone{min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.scoop{width:100px;height:80px;border-radius:50% 50% 38% 38%;margin-bottom:-18px;position:relative;animation:pop .4s}
+@keyframes pop{from{transform:translateY(-80px) scale(.4)}}
+.base{width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent;border-top:110px solid #d99a4e}
+button{font:inherit;font-weight:900;border:0;border-radius:99px;padding:12px 20px;margin:6px;cursor:pointer}
+.photos img{width:100%;height:260px;object-fit:cover;border-radius:28px}
+@media(prefers-reduced-motion:reduce){.drop,.float,.scoop{animation:none}}
+</style>
 </head>
 <body>
 <nav><span>🍦 Doňdurma Dünýäsi</span><div><a href="ice.html">Baş sahypa</a><a href="ice-menu.html">Menýu</a><a href="ice-contact.html">Salgymyz</a></div></nav>
 <header class="hero">
+  <span class="drop" style="left:8%">🍓</span>
+  <span class="drop" style="left:25%;animation-delay:2s">🍫</span>
+  <span class="drop" style="left:72%;animation-delay:1s">🍒</span>
+  <span class="drop" style="left:90%;animation-delay:3s">🧇</span>
   <div class="float">🍦</div>
   <h1>Doňdurma Dünýäsi</h1>
   <p>Änewde süýji pursatlar</p>
-  <a class="btn" href="ice-menu.html">Menýuny gör</a>
+  <a class="btn" href="#game">Öz doňdurmaňy ýasa</a>
   <a class="btn" href="tel:+99362235933">Jaň et</a>
 </header>
+<section id="game">
+  <h2>Öz doňdurmaňy ýasa 🎉</h2>
+  <div class="cone"><div id="scoops" style="display:flex;flex-direction:column-reverse"></div><div class="base"></div></div>
+  <p id="msg">3 şarik saýla</p>
+  <button style="background:#fff0b8" data-c="#ffe9a8">Wanil</button>
+  <button style="background:#d7b29a" data-c="#7b4a2e">Şokolad</button>
+  <button style="background:#ffc1d6" data-c="#ff6f9f">Ýertudana</button>
+  <button id="clear">Täzeden</button>
+</section>
 <section>
-  <h2>Näme isleýärsiňiz?</h2>
-  <div class="grid">
-    <div class="card"><span>🍨</span><h3>Doňdurma</h3></div>
-    <div class="card"><span>🧇</span><h3>Bubble Waffle</h3></div>
-    <div class="card"><span>🥤</span><h3>Milkshake</h3></div>
+  <h2>Suratlar</h2>
+  <div class="grid photos">
+    <img src="ice1.jpg" alt="Doňdurma" onerror="this.remove()">
+    <img src="ice2.jpg" alt="Doňdurma" onerror="this.remove()">
+    <img src="ice3.jpg" alt="Doňdurma" onerror="this.remove()">
+    <img src="ice4.jpg" alt="Doňdurma" onerror="this.remove()">
   </div>
 </section>
 <footer>Doňdurma Dünýäsi, Änew</footer>
+<script>
+const scoops = document.getElementById('scoops');
+const msg = document.getElementById('msg');
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+  if (scoops.children.length >= 3) return;
+  const s = document.createElement('div');
+  s.className = 'scoop';
+  s.style.background = b.dataset.c;
+  scoops.append(s);
+  if (scoops.children.length === 3) msg.textContent = 'Taýýar! Bize gel we dadyp gör 😋';
+});
+document.getElementById('clear').onclick = () => {
+  scoops.innerHTML = '';
+  msg.textContent = '3 şarik saýla';
+};
+</script>
 </body>
 </html>
